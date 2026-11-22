@@ -36,7 +36,8 @@ env_path = script_dir / ".env"
 load_dotenv(dotenv_path=env_path)
 
 # Quick sanity check that the key actually loaded before we call the model.
-print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
+#print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
+print("GOOGLE_API_KEY found:", bool(os.getenv("GOOGLE_API_KEY")))
 
 # ─────────────────────────────────────────────
 # 1. MODELS — The Reasoning Engine
@@ -47,9 +48,11 @@ print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
 
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model("openai:gpt-5.5")
+#model = init_chat_model("openai:gpt-5.5")
 # model = init_chat_model("anthropic:claude-3-5-sonnet-latest")
-# model = init_chat_model("google_genai:gemini-2.0-flash")
+model = init_chat_model(
+    "google_genai:gemini-3.5-flash-lite"
+)
 
 # The simplest possible use: send text in, get an answer back.
 # .invoke() is the universal "run it" method across LangChain.
@@ -127,8 +130,8 @@ from langchain_core.messages import HumanMessage, AIMessage
 memory = InMemoryChatMessageHistory()
 
 # Hand-build a short conversation so we have something to "remember".
-memory.add_message(HumanMessage(content="My name is Alex and I'm learning LangChain"))
-memory.add_message(AIMessage(content="Nice to meet you, Alex! LangChain is a great choice."))
+memory.add_message(HumanMessage(content="My name is Ryushi-San and I'm learning LangChain"))
+memory.add_message(AIMessage(content="Nice to meet you, Ryushi-San! LangChain is a great choice."))
 memory.add_message(HumanMessage(content="What tools should I learn first?"))
 memory.add_message(AIMessage(content="Start with PromptTemplates and simple chains, then move to tools and agents."))
 
@@ -148,7 +151,7 @@ chat_with_memory = ChatPromptTemplate.from_messages([
 chain_with_memory = chat_with_memory | model | StrOutputParser()
 
 # We pass the stored history in alongside the new question.
-# Watch the model correctly recall the name "Alex" — that's "memory".
+# Watch the model correctly recall the name "Ryushi-San" — that's "memory".
 result = chain_with_memory.invoke({
     "history": memory.messages,
     "question": "What was my name again?"
@@ -187,11 +190,11 @@ def get_word_count(text: str) -> int:
 
 # This is exactly what the model "sees" about a tool — the same info it
 # uses to decide whether the tool fits the question.
-#print("=== Tool Info ===")
-#print(f"Name: {calculate_bmi.name}")
-#print(f"Description: {calculate_bmi.description}")
-#print(f"Args: {calculate_bmi.args}")
-#print()
+print("=== Tool Info ===")
+print(f"Name: {calculate_bmi.name}")
+print(f"Description: {calculate_bmi.description}")
+print(f"Args: {calculate_bmi.args}")
+print()
 
 # bind_tools tells the model "these tools are available to you."
 model_with_tools = model.bind_tools([calculate_bmi, get_word_count])
@@ -200,9 +203,9 @@ model_with_tools = model.bind_tools([calculate_bmi, get_word_count])
 # it does NOT run the tool. It hands back which tool to call and with what
 # arguments. Actually executing the tool and looping the result back is the
 # AGENT's job.
-response = model_with_tools.invoke("What's the BMI for someone who is 70kg and 1.75m tall?")
-#print("=== Tool Call Response ===")
-#print(f"Tool calls: {response.tool_calls}")
-#print()
+response = model_with_tools.invoke("I want you to count the number of words in this sentence: 'LangChain is a powerful framework for building AI agents.'")
+print("=== Tool Call Response ===")
+print(f"Tool calls: {response.tool_calls}")
+print()
 
 print("✅ All core concepts demonstrated! Next: first_agent.py")

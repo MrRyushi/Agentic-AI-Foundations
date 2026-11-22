@@ -39,7 +39,10 @@ load_dotenv()  # Loads variables like OPENAI_API_KEY into environment
 from langchain.chat_models import init_chat_model
 
 # "gpt-5.5" is the latest model
-model = init_chat_model("openai:gpt-5.5")
+# model = init_chat_model("openai:gpt-5.5")
+model = init_chat_model(
+    "google_genai:gemini-3.5-flash-lite"
+)
 
 
 # -------------------------------------------------------
@@ -209,6 +212,12 @@ run_agent(
 # Agent should handle divide-by-zero gracefully
 run_agent("What is 100 divided by 0?")
 
+
+# Personal Agent Testing
+run_agent("What is the perimeter of a rectangle with width 5 and height 10?")
+
+# Personal Agent Testing
+run_agent("What is the approximate size of the White House in square feet?")
 
 # Final message
 print("✅ Agent demo complete! Next: try 03_search_agent.py")

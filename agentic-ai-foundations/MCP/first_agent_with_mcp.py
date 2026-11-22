@@ -57,7 +57,10 @@ from langchain_openai import ChatOpenAI
 
 # To this:
 #model = init_chat_model("openai:gpt-4o-mini").bind(parallel_tool_calls=False)
-model = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+model = init_chat_model(
+    "google_genai:gemini-3.5-flash-lite"
+)
+
 
 
 # ─────────────────────────────────────────────
@@ -125,13 +128,13 @@ async def main():
             # ── Want MORE tools? Just add more servers! ──
             # No code changes to the agent logic needed.
             #
-            # "github": {
-            #     "command": "npx",
-            #     "args": ["-y", "@modelcontextprotocol/server-github"],
-            #     "transport": "stdio",
-            #     "env": {"GITHUB_TOKEN": os.getenv("GITHUB_TOKEN")},
-            # },
-            #
+            "github": {
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-github"],
+                "transport": "stdio",
+                "env": {"GITHUB_TOKEN": os.getenv("GITHUB_TOKEN")},
+            },
+            
             # "weather": {
             #     "url": "http://localhost:8000/mcp",
             #     "transport": "http",       # Remote server
@@ -237,6 +240,10 @@ async def main():
     await run_agent(
         "I have a rectangle with width 12 and height 7. "
         "What is its area, and what is the square root of that area?"
+    )
+
+    await run_agent(
+        "What is the weather today in Manila City, Philippines?"
     )
 
     # Edge case: error handling
