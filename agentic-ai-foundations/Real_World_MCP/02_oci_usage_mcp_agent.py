@@ -82,7 +82,7 @@ from pathlib import Path
 from langchain.agents import create_agent
 from langchain_core.messages import ToolMessage
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -98,7 +98,7 @@ env_path = script_dir / ".env"
 
 load_dotenv(dotenv_path=env_path)
 
-print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
+print("GOOGLE_API_KEY found:", bool(os.getenv("GOOGLE_API_KEY")))
 
 # ----------------------------------------------------------------------
 # OCI config helper.
@@ -295,7 +295,7 @@ async def main() -> None:
     # deterministic. The system prompt teaches the LLM the argument
     # contract and explicitly forbids it from rendering tables itself.
     # ------------------------------------------------------------------
-    llm = ChatOpenAI(model="gpt-5.5", parallel_tool_calls=False)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0.0, max_output_tokens=1024)
 
     agent = create_agent(
         model=llm,
